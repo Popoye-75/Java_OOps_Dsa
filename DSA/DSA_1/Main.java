@@ -33,40 +33,52 @@ class LinkList {
         System.out.println("null");
     }
 
-    public Node merge(Node l1 , Node int val) {
-        if (head == null) {
+    public Node merge(Node list1, Node list2) {
+        if (list1 == null && list2 == null) { // Case 1 if both list are empty then return null
             return null;
         }
-        while (head.data == val && head.next != null) {
-            head = head.next;
-        }
-        if (head.data == val && head.next == null) {
-            head = null;
-        } else {
-            Node currNode = head;
-            while (currNode != null && currNode.next != null) {
-                if (currNode.next.data == val) {
-                    currNode.next = currNode.next.next;
-                } else {
-                    currNode = currNode.next;
-                }
+        Node p1 = list1;
+        Node p2 = list2;
+        Node temp = null;
+
+        while (p1 != null && p2 != null) {
+            if (p1.data <= p2.data) {
+                temp = p1.next;
+                p1.next = p2;
+                p1 = p2;
+                p2 = temp;
+            }
+             else {
+                temp = p1.next;
+                p2.next = p1;
+                p2 = p1;
+                p1 = temp;
             }
         }
-        return head;
+        
+        return list1;
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        LinkList list = new LinkList();
+        LinkList list1 = new LinkList();
         LinkList list2 = new LinkList();
-        // list.addFirst(3);
-        // list.addFirst(3);
-        // list.addFirst(6);
-        // list.addFirst(3);
-        list.printList();
+        list1.addFirst(5);
+        list1.addFirst(3);
+        list1.addFirst(1);
+
+        list2.addFirst(6);
+        list2.addFirst(4);
+        list2.addFirst(2);
+
+        list1.printList();
+        list2.printList();
         // list.removeVal(3);
-        list.head = list.merge(list.head,list2.head);
-        list.printList();
+
+        LinkList list3 = new LinkList();
+        list3.head = list3.merge(list1.head, list2.head);
+        // System.out.println(list1.head.data);
+        list3.printList();
     }
 }
