@@ -1,5 +1,3 @@
-package Java_OOps_Dsa.Patterns;
-
 class Solution {
     // * Question 1 --> Right half pyramid */
     public void rightHalf(int n) {

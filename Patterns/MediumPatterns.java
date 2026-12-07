@@ -1,5 +1,3 @@
-package Java_OOps_Dsa.Patterns;
-
 class MedSolution {
     // * Question 1 --> Tiangular pattern of Alphabets right half pyramid */
     public void rightHalf(char ch) {
