@@ -58,6 +58,10 @@ public class OnlyDsaLinkedList_3 {
         if (head == null) {
             return;
         }
+        if (head.next == null) {
+            head = null;
+            return;
+        }
         head = head.next;
     }
 
@@ -145,23 +149,44 @@ public class OnlyDsaLinkedList_3 {
 
     // /* Question 11 --> Merge two sorted list <--------- */
     public Node mergeList(Node list1, Node list2) {
-        Node l1 = list1, list = list1;
-        Node l2 = list2;
-        while (l1.next != null && l2.next != null) {
-            if (l1.data <= l2.data) {
-                l1.next = l2;
-                // l1 = l2;
+        if (list1 != null && list2 != null) {
+            Node lR = null;
+            Node p1 = null;
+            Node p2 = null;
+            if (list1.data < list2.data) {
+                lR = list1;
+            } else {
+                lR = list2;
             }
-            // l1 = l1.next;
-            l2 = l2.next;
+            while (list1 != null && list2 != null) {
+                if (list1.data < list2.data) {
+                    p1 = list1.next;
+                    list1.next = list2;
+                    p2 = list1.next;
+                    list1 = list1.next;
+                    list2 = p1;
+                } else {
+                    p1 = list2.next;
+                    list2.next = list1;
+                    list2 = list2.next;
+                    list1 = p1;
+                }
+            }
+            while (list1 != null) {
+                list1 = list1.next;
+            }
+
+            while (list2 != null) {
+                list2 = list2.next;
+            }
+            return lR;
+        } else if (list1 != null && list2 == null) {
+            return list1;
+        } else if (list1 == null && list2 != null) {
+            return list2;
+        } else {
+            return null;
         }
-        while (l1 != null) {
-            l1.next = l2;
-        }
-        while (l2 != null) {
-            l2.next = l1;
-        }
-        return list;
     }
 
     // /* Question 12 --> Remove given node of given value */
@@ -204,18 +229,22 @@ public class OnlyDsaLinkedList_3 {
         // System.out.println("X is found : " + list.search(90));
 
         // /* Merge two sorted list */
-        // OnlyDsaLinkedList_3 list1 = new OnlyDsaLinkedList_3();
-        // OnlyDsaLinkedList_3 list2 = new OnlyDsaLinkedList_3();
-        // list2.addFirst(6);
-        // list1.addFirst(5);
-        // list2.addFirst(4);
-        // list1.addFirst(3);
-        // list2.addFirst(2);
-        // list1.addFirst(1);
-        // list1.printList();
-        // list2.printList();
-        // System.out.println("List after merging ...!");
-        // list1.mergeList(list1, list2);
+        OnlyDsaLinkedList_3 list1 = new OnlyDsaLinkedList_3();
+        OnlyDsaLinkedList_3 list2 = new OnlyDsaLinkedList_3();
+        OnlyDsaLinkedList_3 list3 = new OnlyDsaLinkedList_3();
+        // list2.addFirst(8);
+        list1.addFirst(7);
+        list2.addFirst(6);
+        list1.addFirst(5);
+        list2.addFirst(4);
+        list1.addFirst(3);
+        list2.addFirst(1);
+        list1.addFirst(2);
+        list1.printList();
+        list2.printList();
+        System.out.println("List after merging ...!");
+        list3.head = list3.mergeList(list1.head, list2.head);
+        list3.printList();
 
         // OnlyDsaLinkedList_3 list = new OnlyDsaLinkedList_3();
         // list.addFirst(5);
